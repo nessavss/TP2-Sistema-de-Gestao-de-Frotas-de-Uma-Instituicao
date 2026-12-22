@@ -6,14 +6,14 @@ class Pessoa:
 
     # CONSTRUTOR
     def __init__(self, id_pessoa: int,nome: str,morada: str,telefone: str,data_nasc: date,idade: int,nro_BI: str,email: str):
-        self.__id_pessoa = id_pessoa
-        self.__nome = nome
-        self.__morada = morada
-        self.__telefone = telefone
-        self.__data_nasc = data_nasc
+        self.__id_pessoa: int = id_pessoa
+        self.__nome: str = nome
+        self.__morada: str = morada
+        self.__telefone: str = telefone
+        self.__data_nasc: date = data_nasc
         self.set_idade(idade)
-        self.__nro_BI = nro_BI
-        self.__email = email
+        self.__nro_BI: str = nro_BI
+        self.__email: str = email
 
     # GETTERS
 
@@ -45,7 +45,7 @@ class Pessoa:
 
     def set_id_pessoa(self, id_pessoa: int) -> None:
         if id_pessoa <= 0:
-            raise ValueError("O ID deve ser positivo.")
+            raise ValueError("O ID inválido")
         self.__id_pessoa = id_pessoa
 
     def set_nome(self, nome: str) -> None:
@@ -65,7 +65,7 @@ class Pessoa:
 
     def set_data_nasc(self, data_nasc: date) -> None:
         if type(data_nasc) is not date:
-            raise TypeError("A data de nascimento deve ser no formato DD/MM/AAAA.")
+            raise TypeError("A data de nascimento deve ser do tipo date. Ex: date(2005,8,20)")
 
         if data_nasc > date.today():
             raise ValueError("A data de nascimento não pode ser futura.")

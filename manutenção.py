@@ -14,11 +14,7 @@ class Manutencao:
         tipo_manutencao: str,
         prox_revisao: date,
         descricao: str,
-        id_autocarro: int | None = None,
-        id_motorista: int | None = None,
     ) -> None:
-        self.__id_autocarro = None
-        self.__id_motorista = None
 
         self.set_id_manutencao(id_manutencao)
         self.set_data_manutencao(data_manutencao)
@@ -28,8 +24,6 @@ class Manutencao:
         self.set_tipo_manutencao(tipo_manutencao)
         self.set_prox_revisao(prox_revisao)
         self.set_descricao(descricao)
-        self.set_id_autocarro(id_autocarro)
-        self.set_id_motorista(id_motorista)
 
     @staticmethod
     def __texto(valor: str, campo: str) -> str:
@@ -62,11 +56,7 @@ class Manutencao:
     def get_descricao(self) -> str:
         return self.__descricao
 
-    def get_id_autocarro(self) -> int | None:
-        return self.__id_autocarro
 
-    def get_id_motorista(self) -> int | None:
-        return self.__id_motorista
 
     # SETTERS
     def set_id_manutencao(self, valor: int) -> None:
@@ -104,20 +94,6 @@ class Manutencao:
     def set_descricao(self, valor: str) -> None:
         self.__descricao = self.__texto(valor, "Descrição")
 
-    def set_id_autocarro(self, valor: int | None) -> None:
-        if valor is not None and (
-            not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0
-        ):
-            raise ValueError("ID do autocarro inválido.")
-        self.__id_autocarro = valor
-
-    def set_id_motorista(self, valor: int | None) -> None:
-        if valor is not None and (
-            not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0
-        ):
-            raise ValueError("ID do motorista inválido.")
-        self.__id_motorista = valor
-
     # MÉTODOS OPERACIONAIS
     def registar_manutencao(self) -> None:
         existente = Manutencao.consultar_manutencao(self.__id_manutencao)
@@ -147,15 +123,8 @@ class Manutencao:
             self.set_prox_revisao(prox_revisao)
 
     @classmethod
-    def consultar_historico_manut(
-        cls, id_autocarro: int | None = None
-    ) -> list["Manutencao"]:
-        if id_autocarro is None:
-            return list(cls.__historico)
-        return [
-            item for item in cls.__historico
-            if item.__id_autocarro == id_autocarro
-        ]
+    def consultar_historico_manut(cls) -> list["Manutencao"]:
+        return list(cls.__historico)
 
     def imprimir_formulario_manut(self) -> str:
         texto = str(self)

@@ -13,8 +13,6 @@ class Abastecimento:
         litros: float,
         tipo_combustivel: str,
         nome_posto_abast: str,
-        id_autocarro: int,
-        id_motorista: int,
         custo_total: float | None = None
     ) -> None:
 
@@ -32,9 +30,6 @@ class Abastecimento:
             )
         else:
             self.set_custo_total(custo_total)
-
-        self.set_id_autocarro(id_autocarro)
-        self.set_id_motorista(id_motorista)
 
     # GETTERS
     def get_id_abastecimento(self) -> int:
@@ -61,11 +56,6 @@ class Abastecimento:
     def get_custo_total(self) -> float:
         return self.__custo_total
 
-    def get_id_autocarro(self) -> int:
-        return self.__id_autocarro
-
-    def get_id_motorista(self) -> int:
-        return self.__id_motorista
 
     # SETTERS
     def set_id_abastecimento(self, valor: int) -> None:
@@ -146,17 +136,6 @@ class Abastecimento:
 
         self.__custo_total = round(float(valor), 2)
 
-    def set_id_autocarro(self, valor: int) -> None:
-        if not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0:
-            raise ValueError("ID do autocarro inválido.")
-
-        self.__id_autocarro = valor
-
-    def set_id_motorista(self, valor: int) -> None:
-        if not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0:
-            raise ValueError("ID do motorista inválido.")
-
-        self.__id_motorista = valor
 
     # MÉTODOS OPERACIONAIS
     def registar_abastecimento(self) -> None:
@@ -190,8 +169,6 @@ class Abastecimento:
         litros: float | None = None,
         tipo_combustivel: str | None = None,
         nome_posto_abast: str | None = None,
-        id_autocarro: int | None = None,
-        id_motorista: int | None = None
     ) -> None:
 
         if id_abastecimento is not None:
@@ -215,24 +192,11 @@ class Abastecimento:
         if nome_posto_abast is not None:
             self.set_nome_posto_abast(nome_posto_abast)
 
-        if id_autocarro is not None:
-            self.set_id_autocarro(id_autocarro)
-
-        if id_motorista is not None:
-            self.set_id_motorista(id_motorista)
 
     @classmethod
-    def consultar_historico_abast(
-        cls, id_autocarro: int | None = None
-    ) -> list["Abastecimento"]:
-
-        if id_autocarro is None:
-            return list(cls.__historico)
-
-        return [
-            item for item in cls.__historico
-            if item.__id_autocarro == id_autocarro
-        ]
+    @classmethod
+    def consultar_historico_abast(cls) -> list["Abastecimento"]:
+        return list(cls.__historico)
 
     def imprimir_formulario_abast(self) -> str:
         texto = str(self)
@@ -244,8 +208,6 @@ class Abastecimento:
             f"===== FORMULÁRIO DE ABASTECIMENTO =====\n"
             f"ID do abastecimento: {self.__id_abastecimento}\n"
             f"Data: {self.__data_abastecimento.strftime('%d/%m/%Y')}\n"
-            f"ID do autocarro: {self.__id_autocarro}\n"
-            f"ID do motorista: {self.__id_motorista}\n"
             f"Posto de abastecimento: {self.__nome_posto_abast}\n"
             f"Tipo de combustível: {self.__tipo_combustivel}\n"
             f"Quilometragem: {self.__kilometragem:.2f} km\n"
